@@ -270,9 +270,9 @@ En als je wilt gaan voor een uitdaging:
 import random
 p=[]
 for i in range (10):
-    part = ParticleClass(m=1.0, v=[random.randint(-5,5), 0], r=[i,i],R=1.0)
+    part = ParticleClass(m=1.0, v=[random.randint(-5,5), 0], r=[i,0],R=1.0)
     part.update_position(1.0)
-    p.append(part.r)
+    p.append(part.r[0])
 
 x=np.array(p)
 plt.plot(x,'r.')
@@ -452,6 +452,7 @@ def init():
     return dot,
 
 # Update function for each frame
+# doorlopende doos
 def update(frame):
     particle.update_position()
     dot.set_data([particle.r[0]], [particle.r[1]])
@@ -484,7 +485,8 @@ Controleer je eigen antwoord door de functie hierboven even te vervangen door de
 def update(frame):
     particle.update_position()
     dot.set_data([particle.r[0]], [particle.r[1]])
-### YOUR CODE HERE ###
+    if particle.r[0] > 10:
+        particle.r[0]=-1*particle.r[0]
     return dot,         
 ```
 
