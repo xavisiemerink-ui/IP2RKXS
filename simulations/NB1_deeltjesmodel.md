@@ -456,10 +456,6 @@ def init():
 def update(frame):
     particle.update_position()
     dot.set_data([particle.r[0]], [particle.r[1]])
-    if particle.r[0]==10:
-        particle.v[0]=-1*particle.v[0]
-    elif particle.r[0]==-10:
-        particle.v[0]=-1*particle.v[0]
     return dot,
 
 # Create animation
@@ -552,7 +548,7 @@ dt = 0.1         # time step
 num_steps = 500  # number of time steps
 
 ### YOUR CODE HERE ###
-
+particle = ParticleClass(m=1.0, v=[5.0, 3.0], r=[0.0, 0.0], R=1.0) 
 # Create the figure and axis
 fig, ax = plt.subplots()
 ax.set_xlim(-10, 10)
@@ -575,6 +571,14 @@ def update(frame):
     particle.update_position()
     dot.set_data([particle.r[0]], [particle.r[1]])
     ### YOUR CODE HERE ###
+    if particle.r[0] == -10:
+        particle.v[0]=-1*particle.v[0]
+    elif particle.r[0] == 10:
+        particle.v[0] =-1*particle.v[0]
+    if particle.r[1] >= 10:
+        particle.v[1] = -1*particle.v[1]
+    elif particle.r[1] <= -10:
+        particle.v[1] = -1*particle.v[1]
     return dot,
 
 # Create animation
@@ -752,6 +756,7 @@ Maak de code hieronder voor twee deeltjes die bewegen in een afgesloten doos. Be
 dt = 0.1         # time step
 num_steps = 500  # number of time steps
 particleA = ParticleClass(m=1.0, v=[0, 0], r=[0.0, 0.0],R=1.0)  
+particleB = ParticleClass(m=1.0, v=[3,0], r=[0.0, 0.0], R=1.0)
 ### YOUR CODE HERE ###
 
 track_x = []
@@ -780,7 +785,8 @@ def init():
 def update(frame):
     particleA.update_position()
     particleA.update_velocity(a)
-
+    particleB.update_position()
+    particleB.update_velocity(a)
 ### YOUR CODE HERE ###
 
     track_x.append(particleA.r[0])
