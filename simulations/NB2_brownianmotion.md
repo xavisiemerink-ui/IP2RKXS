@@ -48,7 +48,7 @@ Als model gaan we uit van een deel van het volume van een fietsband die onder ee
 ```
 
 ```{solution} ex-recap-1
-### YOUR CODE HERE ###
+Er geldt pV = n$k_B$T. De druk is 10 bar (= 1×10^6), kamertempratuur is 293K,  $k_B$ is 1,38×10^{-23} en aantal deeltjes N = 1. Hierbij krijg je een V_molecuul van $4,04×10^{-27}$ $m^3$. De inhoud van een kubus is zijde×zijde×zijde (r^3).  Dus r = $\sqrt(4,04×10^{-27})^3$ = $1,6×10^{-9}$m = 1.6 nm
 ```
 
 De simulatie die we gaan maken bevat maar twee dimensies. We kunnen het oppervlak per deeltje in deze simulatie daarom kiezen als het zojuist berekende $V_\text{molecuul}^{2/3}$.
@@ -68,7 +68,7 @@ Ook deze heb je hierna nodig.
 ```
 
 ```{solution} ex-recap-2
-### YOUR CODE HERE ###
+De atomaire massa van lucht is $0,78\cdot28+0,21\cdot32$ = 28.56u. Met het getal van Avogrado krijg je m = $28.56×1.667 \cdot 10^{-27} = 4,76\cdot 10^{-26}$ kg. Hieruit komt (met $T = 293, k_B = 1,38×10^{-23} en f = 2$) een snelheid van $v = \sqrt(\frac{fk_BT}{m}) = 4 \cdot 10^2.$
 ```
 
 ```{exercise} Radius
@@ -77,22 +77,25 @@ In de python cell hieronder staan enkele waarden gegeven. Het aantal deeltjes $N
 ```
 
 ```{solution} ex-recap-3
-### YOUR CODE HERE ###
+Er staat geen opdracht
 ```
 
 ```{exercise} DT
 :label: ex-recap-4
 Bekijk de waarde van `DT`. Hoe zorgt deze waaarde ervoor dat het onwaarschijnlijk is dat een botsing gemist wordt? Zet in het groene commentaar bij elke constante in welk eenheid deze wordt weergegeven.
+
+$\bold{Solution}$: De waarde van DT zorgt ervoor dat er geen botsing wordt gemist, want de DT geeft de stappen aan. Deze stappen zijn zo klein, dat wanneer er een botsing gebeurt, dat er dan een stap wordt gemaakt. Hierdoor zullen waarschijnlijk alle botsingen mee worden genomen.
+
 ```
 
-Onze simulatie modelleert dus een klein systeem zonder rekening te houden met de kracht tussen de luchtmoleculen. Je zult zien dat we toch al behoorlijk wat van de processor vragen om deze berekeningen te doen. Om een meer realistische modelsimulatie te maken is daarom een serieuze uitdaging, die veel wiskunde en programmeerervaring vraagt. Op dit ogenblik wordt dit bijvoorbeeld gevraagd bij een van de eerste opdrachten van het vak 'Computational Physics' van de master Applied Physics. 
+Onze simulatie modelleert dus een klein systeem zonder rekening te houden met de kracht tussen de luchtmoleculen. Je zult zien dat we toch al behoorlijk wat van de processor vragen om deze berekeningen te doen. Om een meer realistische modelsimulatie te maken is daarom een serieuze uitdaging, die veel wiskunde en programmeerervaring vraagt. Op dit ogenblik wordt dit bijvoorbeeld gevraagd bij een van de eerste opdrachten van het vak 'Computational Physics' van de master Applied Physics.
 
 ```python tags=["NB2_init"] editable=true slideshow={"slide_type": ""}
-BOX_SIZE_0 = 10                # Hoogte en lengte startvolume
-N = 40                         # Aantal deeltjes
-V_0 = 1                        # Startsnelheid van deeltjes
-RADIUS = 0.3                   # Straal van moleculen
-DT = 0.1 * RADIUS / V_0        # Tijdstap om geen botsing te missen
+BOX_SIZE_0 = 10 #[m³]            # Hoogte en lengte startvolume
+N = 40          #-               # Aantal deeltjes
+V_0 = 1         #[m/s]           # Startsnelheid van deeltjes
+RADIUS = 0.3    #[m]             # Straal van moleculen
+DT = 0.1 * RADIUS / V_0 #[s]     # Tijdstap om geen botsing te missen
 ```
 
 ### Particle class
