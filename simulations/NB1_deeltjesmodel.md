@@ -846,7 +846,7 @@ Nu je een beetje weet hoe een numeriek model werkt, hoe je boundaries kunt opgev
 ```
 
 ```{solution} ex-deeltjes_10
-Jouw antwoord.
+1. Bij een elastische botsing geldt behoud van energie en impuls. Bij een inelastische botsing geldt alleen behoud van impuls.
 ```
 
 ```python tags=["NB1_botsingsvoorwaarde"]
