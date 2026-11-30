@@ -464,8 +464,21 @@ In een latere opdracht moet je terug naar die cell en de juiste code toevoegen.
 ```
 
 ```python
-import numpy as np
-import matplotlib.pyplot as plt
+
+p1=ParticleClass(m=1.0, v=[1.0, 0], r=[0.0, 0.0], R=1.0)
+p2= ParticleClass(m=1.0, v=[-1.0, 0], r=[2.0, 0.0], R=1.0)
+p3= ParticleClass(m=1.0, v=[0.0, 0], r=[1.0, 0.0], R=1.0)
+ignore_list = []
+for i, p1 in enumerate(particles):
+    if p1 in ignore_list:
+        continue
+    for j, p2 in enumerate(particles):
+        if p1 is p2:
+            continue                
+        if collide_detection(particles[i], particles[j]):
+            particle_collision(particles[i], particles[j])
+            ignore_list.append(p2)
+print(ignore_list)
 ```
 
 ```python tags=["NB2_init"]
