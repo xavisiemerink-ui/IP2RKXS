@@ -378,13 +378,15 @@ De code geeft een simulatie weer, waarbij twee deeltjes met elkaar botsen. Er wo
 Maak een script waarbij twee deeltjes met dezelfde (absolute) snelheid op een derde deeltje afbewegen en tegelijk zouden botsen.
 - Laat zien dat 'slechts' twee deeltjes een interactie met elkaar aan gaan.
 - Leg uit waarom dat een acceptabele benadering is wanneer je veel deeltjes botsingen per tijdseenheid hebt.
+
+Als één deeltje een botsing mist in de dt, is de kans dat de botsing toch wordt geregistreerd in de volgende tijdstap groot.
 - Voor wie een uitdaging wil: maak een grafiek met het aantal botsingen per tijdseenheid. Dit om bovenstaande benadering verder te verantwoorden.
 ```
 
 ```python
-deeltje_l = ParticleClass(m=1.0, v=[1,0], r=[0,0], R=2)
-deeltje_r = ParticleClass(m=1.0, v=[-1,0], r=[2,0], R=2)
-deeltje_m = ParticleClass(m=1.0, v=[0,0], r=[1,0], R=2)
+deeltje_l = ParticleClass(m=1.0, v=[1,0], r=[-0.5,0], R=1)
+deeltje_r = ParticleClass(m=1.0, v=[-1,0], r=[0.5,0], R=1)
+deeltje_m = ParticleClass(m=1.0, v=[0,0], r=[0,0], R=1)
 test_array = np.array([deeltje_l, deeltje_r, deeltje_m])
 for p in test_array:
     print('snelheid voor de botsing =',p.v)
