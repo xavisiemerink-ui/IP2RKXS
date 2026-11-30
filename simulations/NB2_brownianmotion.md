@@ -323,11 +323,11 @@ energy_tot = []
 
 create_particles(particles)
 for i in range(100):
-
+    take_time_step(particles)
     total_kinetic_energy = 0
 
     for p in particles:
-        total_kinetic_energy += 0.5 * p.m * np.dot(p.v, p.v)
+        total_kinetic_energy += p.kin_energy
 
     energy_tot.append(total_kinetic_energy)
 # plot de figuur van de kinetische energie als functie van de tijd. 
