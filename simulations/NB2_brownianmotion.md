@@ -186,8 +186,8 @@ Leg uit dat d.m.v. onderstaande code de deeltjes allemaal dezelfde snelheid hebb
 ```
 
 ```{solution} ex-recap-5
-Jouw antwoord hier...
-### YOUR CODE HERE ###
+De snelheid van een deeltje, die beweegt in de y-as en x-as, bereken je door de stelling van Pythagoras te gebruiken. Dit geeft v = $\sqrt(v_x^2+v_y^2)$. Uit de code hieronder is te krijgen dat $v_y = \sqrt(V_0^2-v_x^2)$. Dit invullen in de eerder genoemde formule geeft $v=\sqrt(v_x^2+V_0^2-v_x^2) = \sqrt(V_0^2) = V_0$. Dit toont aan dat alle deeltjes dezelfde snelheid zullen hebben.
+Uit de pos = np.random.uniform(-BOX_SIZE_0/2 + RADIUS, BOX_SIZE_0/2 - RADIUS, 2) is te halen dat alle deeltjes uniform zijn verdeeld over de box.
 ```
 
 ```python tags=["NB2_init"] editable=true slideshow={"slide_type": ""}
