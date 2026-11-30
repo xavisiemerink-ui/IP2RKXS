@@ -373,12 +373,37 @@ def handle_collisions(particles):
 
 Leg uit wat deze code precies doet. 
 
+De code geeft een simulatie weer, waarbij twee deeltjes met elkaar botsen. Er word een lege lijst gemaakt (ignore_list = [ ]). Hierin wordt aan het einde van de loop deeltje 2 wordt toegevoegd, zodat dat deeltje niet twee keer wordt gebruikt voor de botstdetectie. Bij het tweede deel van de code wordt gekeken of p1 en p2 niet wordt gebruikt, wanneer ze dezelfde waardes hebben. Aan het einde van de for loop wordt de collision_detectie toegepast en wordt p2 toegevoegd aan ignore_list.
+
 Maak een script waarbij twee deeltjes met dezelfde (absolute) snelheid op een derde deeltje afbewegen en tegelijk zouden botsen.
 - Laat zien dat 'slechts' twee deeltjes een interactie met elkaar aan gaan.
 - Leg uit waarom dat een acceptabele benadering is wanneer je veel deeltjes botsingen per tijdseenheid hebt.
 - Voor wie een uitdaging wil: maak een grafiek met het aantal botsingen per tijdseenheid. Dit om bovenstaande benadering verder te verantwoorden.
 ```
 
+```python
+deeltje_l = ParticleClass(m=1.0, v=[1,0], r=[0,0], R=2)
+deeltje_r = ParticleClass(m=1.0, v=[-1,0], r=[2,0], R=2)
+deeltje_m = ParticleClass(m=1.0, v=[0,0], r=[1,0], R=2)
+test_array = np.array([deeltje_l, deeltje_r, deeltje_m])
+for p in test_array:
+    print('snelheid voor de botsing =',p.v)
+
+ignore_list = []
+for i, p1 in enumerate(test_array):
+    if p1 in ignore_list:
+        continue
+    for j, p2 in enumerate(test_array):
+        if p1 is p2:
+            continue
+        if collide_detection(test_array[i], test_array[j]):
+            particle_collision(test_array[i], test_array[j])
+            ignore_list.append(p1)
+            ignore_list.append(p2)
+for p in test_array:
+    print('snelheid na de botsing =',p.v)
+        
+```
 
 ````{tip} Nog sneller
 Er is een manier om je script nog sneller te maken. 
