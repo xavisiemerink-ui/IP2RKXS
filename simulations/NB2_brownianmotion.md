@@ -212,7 +212,8 @@ Leg uit hoe er in onderstaande code wordt voorkomen dat de botsing tussen twee d
 ```
 
 ```{solution} ex-recap-6
-Jouw antwoord hier...
+Wegens de regel, for j in range(i+1, num_particles):, wordt er gezorgd dat een alleen een botsing met een ander deeltje wordt gedetecteerd. Ook zorgt het dat nooit dezelfde botsingen worden 
+gedetecteerd.
 ### YOUR CODE HERE ###
 ```
 
@@ -315,17 +316,28 @@ Voeg aan de simulatie een regel toe die voor elke tijdstap bepaalt wat de totale
 
 ```python tags=["NB2_ex7"]
 # plotten van kinetische energie als functie van tijd
-
+total_kinetic_energy = 0
 particles = []
 energy_tot = []
+
+
 create_particles(particles)
 for i in range(100):
-    take_time_step(particles)
-    # voeg de som van de kinetische energie in deze stap toe aan energy_tot 
-    ### YOUR CODE HERE ###
 
+    total_kinetic_energy = 0
+
+    for p in particles:
+        total_kinetic_energy += 0.5 * p.m * np.dot(p.v, p.v)
+
+    energy_tot.append(total_kinetic_energy)
 # plot de figuur van de kinetische energie als functie van de tijd. 
-### YOUR CODE HERE ###
+t= np.arange(0,0.1,0.001)
+print(energy_tot)
+plt.plot(t,energy_tot)
+plt.xlabel('t')
+plt.ylabel('$E_{tot}$')
+plt.title("De totale kinetische energie tegenover de tijd.")
+plt.show()
 ```
 
 ```{exercise} 
