@@ -33,7 +33,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
-BOX_SIZE_0 = 10                # Hoogte en lengte startvolume
+BOX_SIZE_0 = 10            # Hoogte en lengte startvolume
 N = 40                         # Aantal deeltjes
 V_0 = 1                        # Startsnelheid van deeltjes
 RADIUS = 0.3                   # Straal van moleculen
@@ -218,13 +218,24 @@ Hierbij is
 :label: ex-drukdremp-1
 
 Schrijf een functie die de temperatuur van het gas in onze simulatie bepaalt:
+
+$T = \frac{m\cdot <v^2>}{k\cdot f}$
 ```
 
 ```python tags=["NB3_tempfun"]
 def temperature(particles) -> float:
     temp = 0.0 
-    ### YOUR CODE HERE ###
+    k = 1.380649*10**(-23) #Constante van Boltzmann
+    v = 0
+    for p in particles:     #De for loop zorgt ervoor dat hij voor elke particle de snelheid berekent
+        m = p.m #Massa van een particle
+        vx = p.v[0]
+        vy = p.v[1]
+        v +=(vx**2+vy**2)/len(particles) #gemiddelde snelheid van alle particles
+    f = 2  #Het aantal dimensies is twee: x en y richting                       
+    temp = (m*v)/(k*f)
     return temp
+
 ```
 
 <!-- #region tags=[] -->
@@ -241,18 +252,18 @@ Gebruik deze functie om een simulatie te maken waarin je de temperatuur als func
 particles = []
 temperatures = np.zeros(100, dtype=float)
 times = np.linspace(1, 100, 100)
-
 create_particles(particles)
 for i in range(100):
     take_time_step(particles)
     # vastleggen van temperatuur per tijdstap
-    ### YOUR CODE HERE ###
-
+    temperatures[i] = temperature(particles)
+print('De tempratuur is ', temperatures [1], 'K') #De temperatuur blijft bij elke keer opnieuw runnen hetzelfde, want elk deeltje heeft dezelfde snelheid V_0
 plt.figure()
-plt.xlabel('Time')
-plt.ylabel('Temperature')
+plt.xlabel('Time [s]')
+plt.ylabel('Temperature [K]')
 # plotten van tijd tegen temperatuur
-### YOUR CODE HERE ###
+plt.plot(times, temperatures)
+plt.xlim(0, 100)
 plt.show()
 ```
 
@@ -262,9 +273,43 @@ plt.show()
 
 De assen moeten natuurlijk ook eenheden hebben.
 In een vorige module heb je de vermenigvuldigingsfactoren en eenheden bij de constanten van deze simulatie bepaald.
-- Breid de berekening uit, zodat de eenheden kloppen bij het model dat we probeerden weer te geven.
+- Breid de berekening uit, zodat de eenheden kloppen bij het model dat we probeerden weer te geven. 
+
+We hebben in NB2 brownianmotion gebruik gemaakt van een luchtmolecuul met $m = 4,76⋅10^{−26}kg$ en $v = 400 m/s$. Ook is te zien dat we werken met nanometers. Dus de afstand die 1 deeltje afloopt is $t = \frac{s}{v}$ = $\frac{1\cdot 10^{-9}}{400} = 2.5\cdot 10^{-12}s$. 
 ```
 <!-- #endregion -->
+
+```python
+#Functie met de vermenigvuldigingsfactoren
+verm_m = 4.76*10**(-26)
+verm_v = 400
+verm_t = 2.5*10**(-12)
+def temperature(particles) -> float:
+    temp = 0.0 
+    k = 1.380649*10**(-23) #Constante van Boltzmann
+    v = 0
+    for p in particles:     #De for loop zorgt ervoor dat hij voor elke particle de snelheid berekent
+        m = p.m *verm_m #Massa van een particle
+        vx = p.v[0]*verm_v
+        vy = p.v[1]*verm_v
+        v +=(vx**2+vy**2)/len(particles) #gemiddelde snelheid van alle particles
+    f = 2  #Het aantal dimensies is twee: x en y richting                       
+    temp = (m*v)/(k*f)
+    return temp
+tijd = times*DT*verm_t    
+for i in range(100):
+    take_time_step(particles)
+    # vastleggen van temperatuur per tijdstap
+    temperatures[i] = temperature(particles)
+print('De tempratuur is ', temperatures [1], 'K')
+plt.figure()
+plt.xlabel('Time [s]')
+plt.ylabel('Temperature [K]')
+# plotten van tijd tegen temperatuur
+plt.plot(tijd, temperatures, 'r')
+plt.xlim(0.07e-12,1e-12)
+plt.show()
+```
 
 ## Druk
 
@@ -337,6 +382,8 @@ Maak nu een simulatie waarin je de druk als functie van de tijd toont gedurende 
 
 Je zal zien dat deze grafiek niet een mooie vlakke vorm zal hebben.
 Wat zou je als verklaring hiervoor geven?
+
+$\cdot$ De grafiek zal geen vlakke vorm hebben, omdat niet op elke stap een botsing plaats vindt. Hierdoor is dan de druk laag/geen, waardoor de grafiek daalt todat er weer een botsing plaatsvindt, dan stijgt de grafiek weer.
 ```
 
 
@@ -344,11 +391,13 @@ Wat zou je als verklaring hiervoor geven?
 
 ```python tags=["NB3_plot_pres"]
 particles = []
+create_particles(particles)
 pressures = np.zeros(100, dtype=float)
 times = np.linspace(1, 100, 100)
-
 ### YOUR CODE HERE ###
-
+for i in range(100):    
+    take_time_step(particles)
+    pressures[i] += pressure
 plt.figure()
 plt.xlabel('Time [step]')
 plt.ylabel('Pressure [a.u.]')
@@ -370,14 +419,34 @@ Om deze grafiek meer constant te maken kunnen we het aantal deeltjes sterk verho
 :label: ex-druktemp-5
 Probeer bovenstaande simulatie uit te voeren met 400 deeltjes, vergeet niet je volume ook aan te passen (wat zou anders het gevolg zijn).
 
-Klaar?
-Zet je initiële waarden weer terug.
+Als je het volume niet zou aanpassen en de deeltjes wel, zullen sommige deeltjes buiten de box vallen. Als je het volume even vergroot zal je dit niet krijgen.
+
+Klaar? Zet je initiële waarden weer terug.
 ```
 <!-- #endregion -->
 
 ```python tags=[]
 ### YOUR CODE HERE ###
 
+
+particles = []
+create_particles(particles)
+pressures = np.zeros(100, dtype=float)
+times = np.linspace(1, 100, 100)
+### YOUR CODE HERE ###
+for i in range(100):    
+    take_time_step(particles)
+    pressures[i] += pressure
+plt.figure()
+plt.xlabel('Time [step]')
+plt.ylabel('Pressure [a.u.]')
+
+plt.plot(times, pressures, '-r')
+
+plt.show()
+print('De waardes die zijn genomen')
+from IPython.display import Image
+Image(filename="Waardes.png", width=400)
 ```
 
 Een goedkoper alternatief bestaat uit het middelen van de druk over de tijd.
@@ -426,7 +495,16 @@ times = np.linspace(1, N_steps, N_steps)
 create_particles(particles)
 
 ### YOUR CODE HERE ###
+for i in range(500):    
+    take_time_step(particles)
+    pressures[i] += pressure
+plt.figure()
+plt.xlabel('Time [step]')
+plt.ylabel('Pressure [a.u.]')
 
+plt.plot(times, pressures, '-r')
+
+plt.show()
 ```
 
 Met de middeling kun je beter zien wat de gemiddelde waarde voor de druk in dit systeem is. Als dit voor jouw simulatie lastig is kan je de factor `alpha` aanpassen in de functie 'handle_walls`, zodat je over een langere periode het gemiddelde neemt. Hou daarbij wel rekening met de eis in [bovenstaande formule](int_norm)
@@ -437,7 +515,7 @@ We kunnen de gevonden druk nu wel uitdrukken in SI-eenheden met behulp van de vo
 ```
 
 ```{solution} ex-druktemp-7
-### YOUR CODE HERE ###
+In ons simulatiemodel wordt er gebruik gemaakt van een twee dimensionale box, terwijl in de werkelijkheid er gebruik wordt gemaakt van een drie dimensionale box. Hierdoor krijgt de druk niet de SI eenheid $N\cdot m^{-2}$, maar $N\cdot m^{-1}$. Voor twee dimensionaal geldt namelijk $P_{2D} = \frac{F}{L} = \frac{N}{m} = N\cdot m^{-1}$ en voor drie dimensionaal geldt $P_{3D} = \frac{F}{A} = \frac{N}{m^2} = N\cdot m^{-2}$
 ```
 
 
@@ -449,7 +527,7 @@ Leg op basis van de vormen die je ziet en de bijbehorende wiskunde uit dat dit e
 ```
 
 ```{solution} ex-druktemp-8
-### YOUR CODE HERE ###
+Er wordt een gemiddelde van de druk gepakt van de nieuwe druk en de vorige. De $\alpha^k$ zorgt ervoor dat de druk exponentieel veranderd. Doordat $\alpha$ < 1 geeft dit een exponentiele afname.
 ```
 
 
@@ -480,6 +558,17 @@ Controleer of je uitkomst overeenkomt met de theorie en verifieer hiermee de cod
 
 ```python
 ### YOUR CODE HERE ###
+A = BOX_SIZE_0**2
+v_gem = 0
+for p in particles:
+    vx = p.v[0]
+    vy = p.v[1]
+    v_gem += (2*vx**2)/len(particles)
+m = particles[0].m
+P = (m*N*v_gem)/(A*2)
+print('Theoretische druk is', P)
+print('De simulatie druk is', np.mean(pressures))
+
 ```
 
 In [de formule voor de tweedimensionale druk](2d_pressure) kan je de structuur van de ideale gaswet herkennen. 
@@ -493,7 +582,10 @@ Herleid dezelfde formule af voor het driedimensionale geval. Laat zien welke rel
 
 ```{solution} ex-druktemp9b
 Geef hier de relatie tussen de constanten...
-### YOUR CODE HERE ###
+```{image} Formule.jpg
+:alt: Afleiding 3D drukformule
+:width: 400px
+```
 ```
 
 
