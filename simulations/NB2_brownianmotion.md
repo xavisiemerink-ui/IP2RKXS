@@ -91,10 +91,10 @@ $\bold{Solution}$: De waarde van DT zorgt ervoor dat er geen botsing wordt gemis
 Onze simulatie modelleert dus een klein systeem zonder rekening te houden met de kracht tussen de luchtmoleculen. Je zult zien dat we toch al behoorlijk wat van de processor vragen om deze berekeningen te doen. Om een meer realistische modelsimulatie te maken is daarom een serieuze uitdaging, die veel wiskunde en programmeerervaring vraagt. Op dit ogenblik wordt dit bijvoorbeeld gevraagd bij een van de eerste opdrachten van het vak 'Computational Physics' van de master Applied Physics.
 
 ```python tags=["NB2_init"] editable=true slideshow={"slide_type": ""}
-BOX_SIZE_0 = 10 #[m³]            # Hoogte en lengte startvolume
+BOX_SIZE_0 = 10 #[nm³]            # Hoogte en lengte startvolume
 N = 40          #-               # Aantal deeltjes
 V_0 = 1         #[m/s]           # Startsnelheid van deeltjes
-RADIUS = 0.3    #[m]             # Straal van moleculen
+RADIUS = 0.3    #[nm]             # Straal van moleculen
 DT = 0.1 * RADIUS / V_0 #[s]     # Tijdstap om geen botsing te missen
 ```
 
