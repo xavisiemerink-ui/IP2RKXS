@@ -166,6 +166,11 @@ def create_uniform_particles(particles):
     """ Leegmaken en opnieuw aanmaken van deeltjes met uniforme snelheid in lijst """
     particles.clear()
     ### YOUR CODE HERE ###
+    for i in range(N):
+        vx = 0
+        vy = np.random.choice([-1, 1]) * np.sqrt(V_0**2 - vx**2)  
+        pos = np.random.uniform(-BOX_SIZE_0/2 + RADIUS, BOX_SIZE_0/2 - RADIUS, 2)
+        particles.append(ParticleClass(m=1.0, v=[vx, vy], r=pos, R=RADIUS))
 ```
 
 
@@ -176,11 +181,43 @@ Creëer `N` deeltjes met deze functie en plot hiervan de kinetische energie in d
 
 ```python tags=["NB4_numsteps"]
 # Jouw antwoord
-
-#def calculate_num_steps():
-#    return ...
-
+particles = []
+create_uniform_particles(particles)
+def calculate_num_steps(particles):
+    return (2*BOX_SIZE_0)/(V_0*DT)
+stap = int(calculate_num_steps(particles))
+print('Het aantal stappen dat gezet moet worden is', stap)
+kinE=0
 ### YOUR CODE HERE ###
+t0=0             #Er worden hier lege lijsten gemaakt om later in de for loop de waardes toe te voegen
+tijd=[]
+E_y = []
+E_x = []
+for b in range(stap):          #Hier wordt een for loop gebruik om een array te maken van 666 stappen
+    t0+=1
+    tijd.append(float(t0))
+for i in range(stap):          #Met deze for loop wordt voor elk deeltje op elke tijdsstap de kinetische ernergie berekend in de x en y richting
+    take_time_step(particles)
+    kinE_x = 0
+    kinE_y = 0
+    for p in particles:    
+        kinE_x += 0.5*p.m*p.v[0]**2
+        kinE_y += 0.5*p.m*p.v[1]**2
+    E_y.append(float(kinE_y)) 
+    E_x.append(float(kinE_x))
+E_tot = np.array(E_y)+np.array(E_x)
+
+plt.figure()
+plt.xlim(0,666)
+plt.ylim(0,21)
+plt.xlabel('Tijd [s]')
+plt.ylabel('Kinetische energie [J]')
+plt.title('Verhouding van de kinetische energie in de tijd')
+plt.plot(tijd,E_y,label='kinetsiche energie van $v_y$' )             #Hier wordt de kinetische energie geplot tegenover de tijd.
+plt.plot(tijd,E_x,label='kinetische energie van $v_x$')
+plt.plot(tijd,E_tot,label='totale kinetische energie')
+plt.legend()
+plt.show()
 ```
 
 <!-- #region tags=[] -->
@@ -197,7 +234,7 @@ Om de snelheidsverdeling van de deeltjes te bepalen kan je gebruik maken van de 
 
 ```python
 particles = []
-
+num_steps = 100
 create_uniform_particles(particles)
 for i in range(num_steps):
     take_time_step(particles)
@@ -240,7 +277,7 @@ for i in range(5000):
         tot_counts += partial_counts
 
 norm_counts = tot_counts / 20
-plt.stairs(norm_counts, bins, fill='True')
+plt.stairs(norm_counts, bins, fill='True') 
 plt.show()
 ```
 
@@ -349,7 +386,7 @@ Maak een fit van het histogram dat je hierboven hebt gemaakt en haal hieruit de 
 
 ```python tags=["NB4_maxwell2d"]
 # Jouw antwoord
-
+from scipy.optimize import curve_fit
 particles = []
 num_bins = 20
 tot_counts = np.zeros(num_bins, dtype=float)
@@ -359,6 +396,11 @@ plt.xlabel('Speed')
 plt.ylabel('Count')
 
 create_uniform_particles(particles)
+bin_centers = []
+for i in range(num_bins):
+    midden = (bins[i] + bins[i + 1]) / 2
+    bin_centers.append(midden)
+bin_centers = np.array(bin_centers)
 
 for i in range(5000):
     take_time_step(particles)
@@ -368,9 +410,23 @@ for i in range(5000):
         tot_counts += partial_counts
 
 norm_counts = tot_counts / 20
-
+m = p.m
+k = 1.38e-23
+v_array = []
+for p in particles:
+    v=0
+    v = np.sqrt(p.v[0]**2+p.v[1]**2)
+    v_array.append(v)
 def maxwell2d(v,a):
-### YOUR CODE HERE ###
+    return a*v*np.exp(-0.5*a*v**2)
+V = np.array(v_array)
+val, cov = curve_fit(maxwell2d, bin_centers, norm_counts)
+print(*val)
+x_fit= np.linspace(0.8*min(V),1.2*max(V))
+y_fit= maxwell2d(x_fit,*val)
+plt.plot(x_fit,y_fit)
+plt.stairs(norm_counts, bins, fill='True') 
+plt.show()
 ```
 
 ```{exercise}
@@ -390,5 +446,13 @@ We kunnen deze opdracht makkelijk uitbreiden door de deeltjes van verschillende 
 ```
 
 ```python tags=["NB4_excellent"]
+
+```
+
+```python
+
+```
+
+```python
 
 ```
