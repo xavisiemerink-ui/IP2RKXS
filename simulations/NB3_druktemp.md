@@ -582,10 +582,9 @@ Herleid dezelfde formule af voor het driedimensionale geval. Laat zien welke rel
 
 ```{solution} ex-druktemp9b
 Geef hier de relatie tussen de constanten...
-```{image} Formule.jpg
+```{image} Formule.png
 :alt: Afleiding 3D drukformule
 :width: 400px
-```
 ```
 
 
@@ -617,6 +616,10 @@ Je ziet dat de druk een statistisch bepaalde grootheid is die met de tijd variee
 ```python
 
 
+
+```
+
+```python
 
 ```
 
