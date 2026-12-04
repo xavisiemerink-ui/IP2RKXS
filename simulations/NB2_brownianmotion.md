@@ -329,7 +329,7 @@ for i in range(100):
     for p in particles:
         total_kinetic_energy += p.kin_energy
 
-    energy_tot.append(total_kinetic_energy)
+    energy_tot.append(float(total_kinetic_energy))
 # plot de figuur van de kinetische energie als functie van de tijd. 
 t= np.arange(0,0.1,0.001)
 print(energy_tot)
@@ -346,8 +346,7 @@ Als je heel nauwkeurig naar de waarde voor de totale kinetische energie kijkt, d
 ```
 
 ```{solution} ex-recap-8
-Jouw antwoord hier...
-### YOUR CODE HERE ###
+Na het uitprinten van de array van de kinetische energie is eruit te herleiden dat de fluctuaties op een schaal van $10^{-15}$. Deze fluctuaties komen hoogstwaarschijnlijk door errors tijdens het berekenen.
 ```
 
 
@@ -783,7 +782,9 @@ ani.save("deeltjes.gif", writer="pillow", fps=20)
 ```
 
 ```{solution} ex-brownian-3
-### YOUR CODE HERE ###
+De overeenkomst tussen de beweging van de twee deeltjes is dat beide deeltjes, door botsingen van de kleinere deeltjes, willekeurig van richting worden veranderd.
+Het verschil tussen de beweging is dat het zwaarderde deeltje minder van richting veranderd na een botsing, terwijl het lichtere deeltje scherpen hoeken heeft op zijn traject.
+Bovendien valt het op dat het zwarte deeltje net als het blauwe deeltje elke keer een (bijna) random pad beschrijft.
 ```
 
 
@@ -798,6 +799,36 @@ Plot hieronder het aantal botsingen als functie van de tijd.
 
 ```python
 ### YOUR CODE HERE ###
+import numpy as np
+import matplotlib.pyplot as plt
+
+def handle_collisions(particles):
+    """Handelt onderlinge botsingen af en geeft het aantal botsingen terug."""
+    num_particles = len(particles)
+    botsing_teller = 0
+    for i in range(num_particles):
+        for j in range(i + 1, num_particles):
+            if collide_detection(particles[i], particles[j]):
+                particle_collision(particles[i], particles[j])
+                botsing_teller += 1
+    return botsing_teller
+aantal_stappen = 40
+botsingen = []
+for step in range(aantal_stappen):
+    for p in particles:
+        p.update_position()
+        p.boxcollision()
+    aantal_in_stap = handle_collisions(particles)
+    botsingen.append(aantal_in_stap)
+t = np.arange(aantal_stappen) * dt
+
+plt.figure(figsize=(8, 4))
+plt.plot(t, botsingen, 'b-', lw=1)
+plt.xlabel('Tijd (s)')
+plt.ylabel('Aantal botsingen per tijdstap')
+plt.title('Aantal onderlinge botsingen tegenover de tijd')
+plt.show()
+
 ```
 
 ```{warning} 🌶 Let op!
